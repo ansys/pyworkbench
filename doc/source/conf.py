@@ -122,15 +122,12 @@ source_suffix = {
 master_doc = "index"
 
 # Configuration for Sphinx autoapi
-suppress_warnings = ["autoapi.python_import_resolution", "config.cache"]
+suppress_warnings = ["autoapi.python_import_resolution", "config.cache", "sphinx_design.fontawesome"]
 exclude_patterns = [
     "**/ExampleData*",
     "**/LaunchWorkbench*",
     "**/ClientWrapper*",
 ]
-
-# sphinx_design to include additional font
-sd_fontawesome_latex = "fontawesome5"
 
 # additional logos for the latex coverpage
 latex_additional_files = [watermark, ansys_logo_white, ansys_logo_white_cropped]
