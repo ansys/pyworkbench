@@ -1,4 +1,5 @@
 (?i)ansys
+(?i)synopsys
 (?i)github
 (?i)APIs
 (?i)agdb
@@ -7,5 +8,4 @@ Workbench
 PyMechanical
 PyFluent
 PySherlock
-Synopsys
-synopsys
+PyAedt

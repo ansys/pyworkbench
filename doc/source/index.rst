@@ -22,6 +22,8 @@ with Workbench.
 
 .. jinja:: main_toctree
 
+    <!-- vale Vale.Spelling = NO -->
+
     {% if build_api or build_examples %}
     .. grid:: 2
 
@@ -46,6 +48,8 @@ with Workbench.
 
 
 .. jinja:: main_toctree
+
+    <!-- vale Vale.Spelling = NO -->
 
     .. toctree::
        :hidden:

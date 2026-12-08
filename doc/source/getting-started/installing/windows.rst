@@ -39,6 +39,8 @@ are the preferred option for installing PyWorkbench.
 
 .. jinja:: artifacts
 
+    <!-- vale Vale.Spelling = NO -->
+
     .. tab-set::
         :sync-group: artifacts
 
