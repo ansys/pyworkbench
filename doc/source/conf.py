@@ -129,6 +129,9 @@ exclude_patterns = [
     "**/ClientWrapper*",
 ]
 
+# sphinx_design to include additional font
+sd_fontawesome_latex = "fontawesome5"
+
 # additional logos for the latex coverpage
 latex_additional_files = [watermark, ansys_logo_white, ansys_logo_white_cropped]
 
