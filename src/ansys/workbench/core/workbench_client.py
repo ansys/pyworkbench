@@ -257,11 +257,6 @@ wb_script_result=json.dumps(GetFrameworkVersion())""")
             wildcard characters "?" and "*" are supported.
         show_progress : bool, default: True
             Whether to show a progress bar during the upload.
-
-        Returns
-        -------
-        list[str]
-            Names of the uploaded files.
         """
         if not self._is_connected():
             logging.error("Workbench client is not yet connected to a server.")
@@ -643,7 +638,7 @@ wb_script_result=json.dumps(server_info_file)
         --------
         Stop the Fluent session for the given system.
 
-        >>> wb.stop_fluent_server(system_name=mech_system_name)
+        >>> wb.stop_fluent_server(system_name=fluent_system_name)
 
         """
         self.run_script_string(f"""if float(GetFrameworkVersion()) >= 25.2:
@@ -693,11 +688,62 @@ wb_script_result=json.dumps(server_port)
         --------
         Stop the Sherlock session for the given system.
 
-        >>> wb.stop_sherlock_server(system_name=mech_system_name)
+        >>> wb.stop_sherlock_server(system_name=sherlock_system_name)
 
         """
         self.run_script_string(f"""if float(GetFrameworkVersion()) >= 25.2:
     StopSherlockServerOnSystem(SystemName="{system_name}")
+""")
+
+    def start_aedt_server(self, system_name):
+        """Start the PyAedt server for the given system in the Workbench project.
+
+        Parameters
+        ----------
+        system_name : str
+            Name of the system in the Workbench project.
+
+        Returns
+        -------
+        int
+            Port of the PyAedt server to use to start a PyAedt client.
+
+        Examples
+        --------
+        Start a PyAedt session for the given system.
+
+        >>> from ansys.aedt.core import Desktop
+        >>> server_port=wb.start_aedt_server(system_name=aedt_system_name)
+        >>> aedt = Desktop(new_desktop=False, port=server_port)
+        >>> aedt.current_version()
+
+        """
+        pyaedt_port = self.run_script_string(
+            f"""import json
+if float(GetFrameworkVersion()) >= 27.2:
+    server_port=LaunchAedtServerOnSystem(SystemName="{system_name}")
+    wb_script_result=json.dumps(server_port)
+"""
+        )
+        return pyaedt_port
+
+    def stop_aedt_server(self, system_name):
+        """Stop the Aedt server for the given system in the Workbench project.
+
+        Parameters
+        ----------
+        system_name : str
+            Name of the system in the Workbench project.
+
+        Examples
+        --------
+        Stop the Aedt session for the given system.
+
+        >>> wb.stop_aedt_server(system_name=aedt_system_name)
+
+        """
+        self.run_script_string(f"""if float(GetFrameworkVersion()) >= 27.2:
+    StopAedtServerOnSystem(SystemName="{system_name}")
 """)
 
 
