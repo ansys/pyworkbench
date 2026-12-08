@@ -122,7 +122,12 @@ source_suffix = {
 master_doc = "index"
 
 # Configuration for Sphinx autoapi
-suppress_warnings = ["autoapi.python_import_resolution", "config.cache", "sphinx_design.fontawesome"]
+suppress_warnings = [
+    "autoapi.python_import_resolution",
+    "config.cache",
+    "sphinx_design.fontawesome",
+    "design.fa-build",
+]
 exclude_patterns = [
     "**/ExampleData*",
     "**/LaunchWorkbench*",
