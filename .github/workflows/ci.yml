@@ -104,7 +104,7 @@ jobs:
 
   unit-tests:
     name: "Test library"
-    runs-on: [self-hosted, pysherlock-ci-0]
+    runs-on: [pyansys-self-hosted, pysherlock-ci-0]
     needs: [build-wheelhouse]
     steps:
 
