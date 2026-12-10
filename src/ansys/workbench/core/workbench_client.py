@@ -478,7 +478,7 @@ wb_script_result =json.dumps(successful)
         elif log_level == wb.LOG_INFO:
             self._logger.info(msg)
         elif log_level == wb.LOG_WARNING:
-            self._logger.warn(msg)
+            self._logger.warning(msg)
         elif log_level == wb.LOG_ERROR:
             self._logger.error(msg)
         elif log_level == wb.LOG_FATAL:
