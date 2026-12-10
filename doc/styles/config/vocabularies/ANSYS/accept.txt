@@ -7,5 +7,6 @@ Workbench
 PyMechanical
 PyFluent
 PySherlock
+PyAedt
 Synopsys
 synopsys

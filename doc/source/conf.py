@@ -122,7 +122,12 @@ source_suffix = {
 master_doc = "index"
 
 # Configuration for Sphinx autoapi
-suppress_warnings = ["autoapi.python_import_resolution", "config.cache"]
+suppress_warnings = [
+    "autoapi.python_import_resolution",
+    "config.cache",
+    "sphinx_design.fontawesome",
+    "design.fa-build",
+]
 exclude_patterns = [
     "**/ExampleData*",
     "**/LaunchWorkbench*",
@@ -256,7 +261,7 @@ ARTIFACTS_WHEEL = ARTIFACTS_PATH / f"{project.replace('-', '_')}-{version}-py3-n
 ARTIFACTS_SDIST = ARTIFACTS_PATH / f"{project.replace('-', '_')}-{version}.tar.gz"
 
 jinja_globals = {
-    "SUPPORTED_PYTHON_VERSIONS": ["3.10", "3.11", "3.12", "3.13", "3.14"],
+    "SUPPORTED_PYTHON_VERSIONS": ["3.12", "3.13", "3.14"],
     "SUPPORTED_PLATFORMS": ["windows", "ubuntu"],
 }
 

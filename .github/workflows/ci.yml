@@ -93,7 +93,7 @@ jobs:
     strategy:
        matrix:
            os: [ubuntu-latest, windows-latest]
-           python-version: ['3.11', '3.12', '3.13', '3.14']
+           python-version: ['3.12', '3.13', '3.14']
     steps:
       - name: "Build a wheelhouse for ${{ matrix.python-version }}"
         uses: ansys/actions/build-wheelhouse@06390ed64756cfc992121a6d6626a811e352c0e9 # v11.2.1
@@ -104,7 +104,7 @@ jobs:
 
   unit-tests:
     name: "Test library"
-    runs-on: [self-hosted, pyworkbench]
+    runs-on: [self-hosted]
     needs: [build-wheelhouse]
     steps:
 
