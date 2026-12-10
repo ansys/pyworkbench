@@ -69,6 +69,7 @@ class Launcher:
 
         self._wmi_connection = None
         self._process_id = -1
+        self._process = None
 
     def launch(
         self,

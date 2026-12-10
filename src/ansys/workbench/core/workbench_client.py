@@ -58,6 +58,7 @@ class WorkbenchClient:
     def __init__(self, local_workdir, server_host, server_port, server_security):
         """Create a Workbench client."""
         self.workdir = local_workdir
+        self.channel = None
         self._server_host = server_host
         self._server_port = server_port
         self._server_security = server_security
@@ -192,18 +193,17 @@ wb_script_result=json.dumps(GetFrameworkVersion())""")
         if not self._is_connected():
             logging.error("Workbench client is not yet connected to a server.")
             return None
-        updated_script_string = script_string
-        if args and len(args) > 0:
-            if any(not re.match(r"^\w+$", arg) for arg in args.keys()):
-                logging.error("script argument name contains illegal character.")
-                return None
-            for arg_name in args:
-                updated_script_string = re.sub(
-                    r"\$\$" + arg_name + r"%%((?!%%).)*%%",
-                    str(args[arg_name]),
-                    updated_script_string,
-                )
-        updated_script_string = re.sub(r"\$\$\w+%%(((?!%%).)*)%%", r"\1", updated_script_string)
+        args = args or {}
+        if any(not re.match(r"^\w+$", arg) for arg in args.keys()):
+            logging.error("script argument name contains illegal character.")
+            return None
+
+        def substitute(match):
+            name, default = match.group(1), match.group(2)
+            return str(args[name]) if name in args else default
+
+        # A callable replacement is inserted literally, so backslashes in values are preserved.
+        updated_script_string = re.sub(r"\$\$(\w+)%%((?:(?!%%).)*)%%", substitute, script_string)
         request = wb.RunScriptRequest(
             content=updated_script_string,
             log_level=WorkbenchClient.__to_server_log_level(log_level),
@@ -401,17 +401,16 @@ wb_script_result=json.dumps(GetFrameworkVersion())""")
                             os.remove(file_path)
                         started = True
 
-                    try_more = 3
-                    while try_more > 0:
+                    attempts = 3
+                    for attempt in range(attempts):
                         try:
                             with open(file_path, mode="ab") as f:
                                 f.write(response.file_content)
-                            try_more = 0
+                            break
                         except PermissionError:
                             # intermittent "Permission Denied" error can happen
-                            if try_more <= 0:
+                            if attempt == attempts - 1:
                                 raise
-                            try_more -= 1
                             time.sleep(0.1)
 
                     if pbar is not None:
@@ -564,7 +563,7 @@ wb_script_result =json.dumps(successful)
         pymech_port = self.run_script_string(
             f"""import json
 if float(GetFrameworkVersion()) >= 25.2:
-    server_port=LaunchMechanicalServerOnSystem(SystemName="{system_name}{port_arg}")
+    server_port=LaunchMechanicalServerOnSystem(SystemName="{system_name}"{port_arg})
 else:
     server_port=LaunchMechanicalServerOnSystem(SystemName="{system_name}")
 wb_script_result=json.dumps(server_port)
