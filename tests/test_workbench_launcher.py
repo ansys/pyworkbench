@@ -61,6 +61,15 @@ def deterministic(monkeypatch):
     return sleep
 
 
+@pytest.fixture(autouse=True)
+def isfile(monkeypatch):
+    """Pretend the Workbench executable exists without touching the real ``os.path``."""
+    fake = MagicMock(return_value=True)
+    fake_os = SimpleNamespace(path=SimpleNamespace(join=os.path.join, isfile=fake))
+    monkeypatch.setattr(wl, "os", fake_os)
+    return fake
+
+
 class FakeWindows:
     """Fake ``wmi`` module backed by a configurable environment and process table."""
 
@@ -149,6 +158,12 @@ class TestInit:
         assert launcher._libc is linux.libc
         assert launcher._wmi is None
 
+    def test_windows_without_wmi_raises(self, windows, monkeypatch):
+        """A ``wmi`` module that does not load properly is reported."""
+        monkeypatch.setitem(sys.modules, "wmi", False)
+        with pytest.raises(Exception, match="WMI does not exist"):
+            Launcher()
+
     def test_linux_without_libc_raises(self, linux, monkeypatch):
         """Failing to load libc is reported."""
         monkeypatch.setattr(wl.ctypes, "CDLL", MagicMock(side_effect=OSError("no libc")))
@@ -225,6 +240,40 @@ class TestLaunchValidation:
             Launcher().launch(version="251")
         linux.popen.assert_not_called()
 
+    def test_missing_local_executable_on_windows_raises(self, windows, isfile):
+        """A local launch fails if ``AWP_ROOTxxx`` does not lead to ``RunWB2.exe``."""
+        isfile.return_value = False
+        exe = _executable(INSTALL, "Win64", "RunWB2.exe")
+        with pytest.raises(Exception, match="Workbench executable is not found"):
+            Launcher().launch()
+        isfile.assert_called_once_with(exe)
+        windows.connection.Win32_Process.Create.assert_not_called()
+
+    def test_missing_local_executable_on_linux_raises(self, linux, isfile):
+        """A local launch fails if ``AWP_ROOTxxx`` does not lead to ``runwb2``."""
+        isfile.return_value = False
+        with pytest.raises(Exception, match="AWP_ROOT271 points to a valid"):
+            Launcher().launch()
+        isfile.assert_called_once_with(_executable(INSTALL, "Linux64", "runwb2"))
+        linux.popen.assert_not_called()
+
+    def test_executable_with_double_quote_is_rejected(self, windows):
+        """A double quote in the install path would break the quoted command line."""
+        windows.env["AWP_ROOT271"] = 'ansys"inc'
+        with pytest.raises(Exception, match="must not contain double quote"):
+            Launcher().launch()
+        windows.connection.Win32_Process.Create.assert_not_called()
+
+    @pytest.mark.parametrize(
+        "server_workdir",
+        ["C:/work'dir", 'C:/work"dir', "C:/work(dir)", "C:/a;b", "C:/a\nb", "C:/a\x00b", ""],
+    )
+    def test_invalid_server_workdir_is_rejected(self, windows, server_workdir):
+        """Characters outside the allow list cannot be embedded in the start command."""
+        with pytest.raises(ValueError, match="Invalid server_workdir"):
+            Launcher().launch(server_workdir=server_workdir)
+        windows.connection.Win32_Process.Create.assert_not_called()
+
 
 # --------------------------------------------------------------------------- Windows launch
 
@@ -240,7 +289,7 @@ class TestLaunchWindows:
         cmd1 = f"StartServer(EnvironmentPrefix='{PREFIX}')"
         cmd2 = f"StartServer(EnvironmentPrefix='{PREFIX}',Security='wnua')"
         exe = _executable(INSTALL, "Win64", "RunWB2.exe")
-        assert windows.command_line == f'{exe} -I -E "{cmd2}{ADDIN_CHECK}{cmd1}"'
+        assert windows.command_line == f'"{exe}" -I -E "{cmd2}{ADDIN_CHECK}{cmd1}"'
         startup = windows.connection.Win32_ProcessStartup.new
         startup.assert_called_once_with(ShowWindow=1)
         create_kwargs = windows.connection.Win32_Process.Create.call_args.kwargs
@@ -264,6 +313,19 @@ class TestLaunchWindows:
         Launcher().launch(server_workdir="C:\\work\\dir")
         assert windows.command_line.count(",WorkingDirectory='C:/work/dir'") == 2
 
+    def test_server_workdir_allows_unicode_and_spaces(self, windows):
+        """Non-ASCII letters, spaces, and ``_ . : -`` are accepted."""
+        Launcher().launch(server_workdir="C:\\Users\\José\\my work_dir-1.0")
+        assert ",WorkingDirectory='C:/Users/José/my work_dir-1.0'" in windows.command_line
+
+    def test_executable_path_with_spaces_is_quoted(self, windows):
+        """The executable is quoted so CreateProcess does not split it at spaces."""
+        install = os.path.join("C:" + os.sep, "Program Files", "ANSYS Inc", "v271")
+        windows.env["AWP_ROOT271"] = install
+        Launcher().launch()
+        exe = _executable(install, "Win64", "RunWB2.exe")
+        assert windows.command_line.startswith(f'"{exe}" -I -E ')
+
     def test_port_to_use(self, windows):
         """A positive port is requested in both start commands."""
         Launcher().launch(port_to_use=50100)
@@ -274,9 +336,10 @@ class TestLaunchWindows:
         Launcher().launch(port_to_use=-1)
         assert "PortToUse" not in windows.command_line
 
-    def test_remote_launch(self, windows, capsys):
+    def test_remote_launch(self, windows, capsys, isfile):
         """Remote launches use the credentials, mTLS, and allow remote connections."""
         assert Launcher().launch(host="farhost", username="u", password="p") == (12345, "mtls")
+        isfile.assert_not_called()
         windows.module.WMI.assert_called_once_with("farhost", user="u", password="p")
         assert "Security='mtls',AllowRemoteConnection=True)" in windows.command_line
         assert "remote access" in capsys.readouterr().out
@@ -297,14 +360,16 @@ class TestLaunchWindows:
             PORT_VAR: PREFIX + "1",
         }
         Launcher().launch()
-        assert windows.command_line.startswith(_executable(newer, "Win64", "RunWB2.exe") + " ")
+        exe = _executable(newer, "Win64", "RunWB2.exe")
+        assert windows.command_line.startswith(f'"{exe}" ')
 
     def test_requested_version_is_used(self, windows):
         """An explicit version wins over newer installations."""
         older = os.path.join("ansys_inc", "v252")
         windows.env = {"AWP_ROOT252": older, "AWP_ROOT272": "newer", PORT_VAR: PREFIX + "1"}
         Launcher().launch(version="252")
-        assert windows.command_line.startswith(_executable(older, "Win64", "RunWB2.exe") + " ")
+        exe = _executable(older, "Win64", "RunWB2.exe")
+        assert windows.command_line.startswith(f'"{exe}" ')
 
     def test_waits_until_port_is_published(self, windows, deterministic):
         """The port variable is polled until it appears."""
@@ -378,10 +443,25 @@ class TestLaunchLinux:
         assert Launcher().launch(use_insecure_connection=True) == (12345, "insecure")
         assert "Security='insecure'" in linux.popen.call_args.args[0][-1]
 
+    def test_executable_path_with_spaces_is_not_quoted(self, linux):
+        """Popen receives an argument list, so the executable must not be quoted."""
+        install = os.path.join(os.sep + "opt", "ansys inc", "v271")
+        linux.env["AWP_ROOT271"] = install
+        Launcher().launch()
+        assert linux.popen.call_args.args[0][0] == _executable(install, "Linux64", "runwb2")
+
     def test_reads_version_from_libc(self, linux):
         """Installation lookup goes through ``libc.getenv``."""
         Launcher().launch(version="271")
         linux.libc.getenv.assert_any_call(b"AWP_ROOT271")
+
+    def test_environment_lookup_without_libc_raises(self, linux):
+        """Looking up the environment needs either WMI or libc."""
+        launcher = Launcher()
+        launcher._libc = None
+        with pytest.raises(Exception, match="Code path is unexpected"):
+            launcher.launch()
+        linux.popen.assert_not_called()
 
     def test_no_port_in_output(self, linux, caplog):
         """If the process ends without printing its port the launch fails."""
