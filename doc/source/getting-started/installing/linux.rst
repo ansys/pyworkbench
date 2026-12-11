@@ -10,8 +10,8 @@ This page explains how to install PyWorkbench locally on a Linux platform.
 
 There are two ways to install PyWorkbench on Linux:
 
-* `Install from PyPI <Install from PyPI_>`_
-* `Download artifacts <Download artifacts_>`_
+* `Install from PyPI <https://pypi.org/project/ansys-workbench-core/>`_
+* `Download artifacts <https://github.com/ansys/pyworkbench/releases/>`_
 
 
 Install from PyPI

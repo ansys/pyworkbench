@@ -32,10 +32,10 @@ dependencies = [
 ]
 [project.optional-dependencies]
 doc = [
-    "ansys-sphinx-theme[autoapi]==1.9.0",
+    "ansys-sphinx-theme[autoapi]==1.12.1",
     "numpydoc==1.11.0",
-    "Sphinx==8.2.3",
-    "sphinx-autodoc-typehints==3.1.0",
+    "Sphinx==9.1.1",
+    "sphinx-autodoc-typehints==3.17.7",
     "sphinx-copybutton==0.5.2",
     "jupyter==1.1.1",
     "sphinx-jinja==2.0.2"
