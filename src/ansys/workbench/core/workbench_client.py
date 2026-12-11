@@ -58,6 +58,7 @@ class WorkbenchClient:
     def __init__(self, local_workdir, server_host, server_port, server_security):
         """Create a Workbench client."""
         self.workdir = local_workdir
+        self.channel = None
         self._server_host = server_host
         self._server_port = server_port
         self._server_security = server_security
@@ -192,18 +193,17 @@ wb_script_result=json.dumps(GetFrameworkVersion())""")
         if not self._is_connected():
             logging.error("Workbench client is not yet connected to a server.")
             return None
-        updated_script_string = script_string
-        if args and len(args) > 0:
-            if any(not re.match(r"^\w+$", arg) for arg in args.keys()):
-                logging.error("script argument name contains illegal character.")
-                return None
-            for arg_name in args:
-                updated_script_string = re.sub(
-                    r"\$\$" + arg_name + r"%%((?!%%).)*%%",
-                    str(args[arg_name]),
-                    updated_script_string,
-                )
-        updated_script_string = re.sub(r"\$\$\w+%%(((?!%%).)*)%%", r"\1", updated_script_string)
+        args = args or {}
+        if any(not re.match(r"^\w+$", arg) for arg in args.keys()):
+            logging.error("script argument name contains illegal character.")
+            return None
+
+        def substitute(match):
+            name, default = match.group(1), match.group(2)
+            return str(args[name]) if name in args else default
+
+        # A callable replacement is inserted literally, so backslashes in values are preserved.
+        updated_script_string = re.sub(r"\$\$(\w+)%%((?:(?!%%).)*)%%", substitute, script_string)
         request = wb.RunScriptRequest(
             content=updated_script_string,
             log_level=WorkbenchClient.__to_server_log_level(log_level),
@@ -257,11 +257,6 @@ wb_script_result=json.dumps(GetFrameworkVersion())""")
             wildcard characters "?" and "*" are supported.
         show_progress : bool, default: True
             Whether to show a progress bar during the upload.
-
-        Returns
-        -------
-        list[str]
-            Names of the uploaded files.
         """
         if not self._is_connected():
             logging.error("Workbench client is not yet connected to a server.")
@@ -406,17 +401,16 @@ wb_script_result=json.dumps(GetFrameworkVersion())""")
                             os.remove(file_path)
                         started = True
 
-                    try_more = 3
-                    while try_more > 0:
+                    attempts = 3
+                    for attempt in range(attempts):
                         try:
                             with open(file_path, mode="ab") as f:
                                 f.write(response.file_content)
-                            try_more = 0
+                            break
                         except PermissionError:
                             # intermittent "Permission Denied" error can happen
-                            if try_more <= 0:
+                            if attempt == attempts - 1:
                                 raise
-                            try_more -= 1
                             time.sleep(0.1)
 
                     if pbar is not None:
@@ -484,7 +478,7 @@ wb_script_result =json.dumps(successful)
         elif log_level == wb.LOG_INFO:
             self._logger.info(msg)
         elif log_level == wb.LOG_WARNING:
-            self._logger.warn(msg)
+            self._logger.warning(msg)
         elif log_level == wb.LOG_ERROR:
             self._logger.error(msg)
         elif log_level == wb.LOG_FATAL:
@@ -569,7 +563,7 @@ wb_script_result =json.dumps(successful)
         pymech_port = self.run_script_string(
             f"""import json
 if float(GetFrameworkVersion()) >= 25.2:
-    server_port=LaunchMechanicalServerOnSystem(SystemName="{system_name}{port_arg}")
+    server_port=LaunchMechanicalServerOnSystem(SystemName="{system_name}"{port_arg})
 else:
     server_port=LaunchMechanicalServerOnSystem(SystemName="{system_name}")
 wb_script_result=json.dumps(server_port)
@@ -643,7 +637,7 @@ wb_script_result=json.dumps(server_info_file)
         --------
         Stop the Fluent session for the given system.
 
-        >>> wb.stop_fluent_server(system_name=mech_system_name)
+        >>> wb.stop_fluent_server(system_name=fluent_system_name)
 
         """
         self.run_script_string(f"""if float(GetFrameworkVersion()) >= 25.2:
@@ -693,11 +687,62 @@ wb_script_result=json.dumps(server_port)
         --------
         Stop the Sherlock session for the given system.
 
-        >>> wb.stop_sherlock_server(system_name=mech_system_name)
+        >>> wb.stop_sherlock_server(system_name=sherlock_system_name)
 
         """
         self.run_script_string(f"""if float(GetFrameworkVersion()) >= 25.2:
     StopSherlockServerOnSystem(SystemName="{system_name}")
+""")
+
+    def start_aedt_server(self, system_name):
+        """Start the PyAedt server for the given system in the Workbench project.
+
+        Parameters
+        ----------
+        system_name : str
+            Name of the system in the Workbench project.
+
+        Returns
+        -------
+        int
+            Port of the PyAedt server to use to start a PyAedt client.
+
+        Examples
+        --------
+        Start a PyAedt session for the given system.
+
+        >>> from ansys.aedt.core import Desktop
+        >>> server_port=wb.start_aedt_server(system_name=aedt_system_name)
+        >>> aedt = Desktop(new_desktop=False, port=server_port)
+        >>> aedt.current_version()
+
+        """
+        pyaedt_port = self.run_script_string(
+            f"""import json
+if float(GetFrameworkVersion()) >= 27.2:
+    server_port=LaunchAedtServerOnSystem(SystemName="{system_name}")
+    wb_script_result=json.dumps(server_port)
+"""
+        )
+        return pyaedt_port
+
+    def stop_aedt_server(self, system_name):
+        """Stop the Aedt server for the given system in the Workbench project.
+
+        Parameters
+        ----------
+        system_name : str
+            Name of the system in the Workbench project.
+
+        Examples
+        --------
+        Stop the Aedt session for the given system.
+
+        >>> wb.stop_aedt_server(system_name=aedt_system_name)
+
+        """
+        self.run_script_string(f"""if float(GetFrameworkVersion()) >= 27.2:
+    StopAedtServerOnSystem(SystemName="{system_name}")
 """)
 
 

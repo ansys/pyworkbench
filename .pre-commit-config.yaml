@@ -11,7 +11,7 @@ repos:
 
 # Documentation linting
 - repo: https://github.com/adamchainz/blacken-docs
-  rev: dda8db18cfc68df532abf33b185ecd12d5b7b326  # frozen: 1.20.0
+  rev: a4325452c78e8296e792485f8d447ead5d9f8f09  # frozen: 1.21.0
   hooks:
   - id: blacken-docs
     additional_dependencies: [black==26.10.1]
@@ -25,7 +25,7 @@ repos:
 
 # Ansys pre-commit hooks
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: 5e97ca56e2fd5940a745fcba5b1fa6569198267f  # frozen: v0.8.3
+  rev: 5040e1fffc2867225e12b55a15e11d207663f1a6  # frozen: v0.8.4
   hooks:
     - id: add-license-headers
       files: '(src|examples|tests)/.*\.(py)|\.(proto)'
@@ -43,6 +43,6 @@ repos:
 
 # Validate GitHub actions syntax
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df  # frozen: 0.39.0
+  rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
   hooks:
     - id: check-github-workflows

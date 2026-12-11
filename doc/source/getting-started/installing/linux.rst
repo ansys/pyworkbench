@@ -39,6 +39,8 @@ Download artifacts
 Start by downloading PyWorkbench wheel or source artifacts for Linux. Wheel artifacts
 are the preferred option for installing PyWorkbench.
 
+.. vale Vale.Spelling = NO
+
 .. jinja:: artifacts
 
     .. tab-set::
@@ -73,6 +75,8 @@ are the preferred option for installing PyWorkbench.
                   - {{ source_size }}
                 * - **SHA-256**
                   - {{ source_hash }}
+
+.. vale Vale.Spelling = YES
 
 Install artifacts
 =================
