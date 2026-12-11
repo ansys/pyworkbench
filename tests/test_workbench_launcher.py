@@ -27,12 +27,13 @@ and ``subprocess.Popen``, so both code paths run on any platform.
 """
 
 import itertools
+import logging
 import os
 import subprocess
 import sys
 import types
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, PropertyMock
 
 import pytest
 
@@ -515,6 +516,43 @@ class TestExit:
         launcher.exit()
         windows.root.Terminate.assert_called_once()
 
+    @pytest.mark.parametrize("name", [None, ""])
+    def test_windows_child_without_name_is_logged_by_process_id(self, windows, caplog, name):
+        """A child with no name is reported by its process ID."""
+        caplog.set_level(logging.INFO)
+        child = MagicMock(ProcessId=5000, ParentProcessId=4321, Name=name)
+        child.Terminate.side_effect = RuntimeError("access denied")
+        windows.processes.append(child)
+        launcher = Launcher()
+        launcher.launch()
+        launcher.exit()
+        assert "Shutting down 5000 ..." in caplog.text
+        assert "Failed to terminate process 5000: access denied" in caplog.text
+        windows.root.Terminate.assert_called_once()
+
+    def test_windows_child_with_unreadable_name_does_not_stop_exit(self, windows, caplog):
+        """A child whose name cannot be read is reported as unknown and the root still ends."""
+        caplog.set_level(logging.INFO)
+        child = MagicMock(ProcessId=5000, ParentProcessId=4321)
+        type(child).Name = PropertyMock(side_effect=RuntimeError("process gone"))
+        windows.processes.append(child)
+        launcher = Launcher()
+        launcher.launch()
+        launcher.exit()
+        assert "Failed to terminate process unknown process: process gone" in caplog.text
+        windows.root.Terminate.assert_called_once()
+        assert launcher._process is None
+
+    def test_windows_root_termination_error_is_logged(self, windows, caplog):
+        """A failure to end the Workbench process is logged with its process ID."""
+        caplog.set_level(logging.INFO)
+        windows.root.Terminate.side_effect = RuntimeError("access denied")
+        launcher = Launcher()
+        launcher.launch()
+        launcher.exit()
+        assert "Failed to terminate Workbench process 4321: access denied" in caplog.text
+        assert launcher._process is None
+
     def test_linux_terminates_process(self, linux):
         """On Linux the child process is terminated."""
         launcher = Launcher()
@@ -524,12 +562,14 @@ class TestExit:
         assert launcher._process is None
         assert launcher._process_id == -1
 
-    def test_linux_termination_error_is_swallowed(self, linux):
+    def test_linux_termination_error_is_swallowed(self, linux, caplog):
         """Errors while terminating are logged, not raised."""
-        linux.process.terminate.side_effect = ProcessLookupError()
+        caplog.set_level(logging.INFO)
+        linux.process.terminate.side_effect = ProcessLookupError("no such process")
         launcher = Launcher()
         launcher.launch()
         launcher.exit()
+        assert "Failed to terminate Workbench process 999: no such process" in caplog.text
         assert launcher._process is None
 
     def test_second_exit_is_noop(self, linux):

@@ -363,16 +363,18 @@ It is highly recommended to only utilize these features on a trusted, secure net
             try:
                 if self._wmi:
                     for p in self.__collect_process_tree():
-                        logging.info("Shutting down " + p.Name + " ...")
+                        p_name = "unknown process"
                         try:
+                            p_name = p.Name or str(p.ProcessId)
+                            logging.info(f"Shutting down {p_name} ...")
                             p.Terminate()
                         except Exception as ex:
-                            logging.info(f"Failed to terminate process {p.Name}: {ex}")
+                            logging.info(f"Failed to terminate process {p_name}: {ex}")
                     self._process.Terminate()
                 else:
                     self._process.terminate()
             except Exception as ex:
-                logging.info(f"Failed to terminate process {self._process.pid}: {ex}")
+                logging.info(f"Failed to terminate Workbench process {self._process_id}: {ex}")
 
         self._wmi_connection = None
         self._process_id = -1
