@@ -20,6 +20,8 @@ with Workbench.
         Understand key concepts and approaches for using PyWorkbench with
         the Workbench gRPC service.
 
+.. vale Vale.Spelling = NO
+
 .. jinja:: main_toctree
 
     {% if build_api or build_examples %}
@@ -43,7 +45,6 @@ with Workbench.
            in the Python ecosystem.
         {% endif %}
     {% endif %}
-
 
 .. jinja:: main_toctree
 
