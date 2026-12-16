@@ -9,6 +9,438 @@ This document contains the release notes for PyWorkbench.
 
 .. towncrier release notes start
 
+`0.15.0 <https://github.com/ansys/pyworkbench/releases/tag/v0.15.0>`_ - December 16, 2026
+=========================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Added
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Fix: Prevent path traversal in download_file()
+          - `#450 <https://github.com/ansys/pyworkbench/pull/450>`_
+
+        * - Chore: update dependabot grouping and auto approve
+          - `#466 <https://github.com/ansys/pyworkbench/pull/466>`_
+
+        * - Fix: harden Workbench launcher against unquoted path and command injection.
+          - `#471 <https://github.com/ansys/pyworkbench/pull/471>`_
+
+        * - Support aedt integration
+          - `#492 <https://github.com/ansys/pyworkbench/pull/492>`_
+
+
+  .. tab-item:: Fixed
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Fix: update dependabot patterns
+          - `#460 <https://github.com/ansys/pyworkbench/pull/460>`_
+
+
+  .. tab-item:: Documentation
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Chore: update CHANGELOG for v0.14.0
+          - `#335 <https://github.com/ansys/pyworkbench/pull/335>`_
+
+        * - Replace ExampleData with ansys-tools-common utility
+          - `#346 <https://github.com/ansys/pyworkbench/pull/346>`_
+
+        * - Chore: bump black from 23.7.0 to 26.10.0 in the pre-commit-hooks group
+          - `#469 <https://github.com/ansys/pyworkbench/pull/469>`_
+
+        * - Chore: bump the docs-deps group with 3 updates
+          - `#494 <https://github.com/ansys/pyworkbench/pull/494>`_
+
+
+  .. tab-item:: Dependencies
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bump version t0 0.15
+          - `#337 <https://github.com/ansys/pyworkbench/pull/337>`_
+
+        * - Chore: bump ansys/actions from 10.2.12 to 10.3.0
+          - `#338 <https://github.com/ansys/pyworkbench/pull/338>`_
+
+        * - Chore: bump ansys-sphinx-theme from 1.7.2 to 1.8.0
+          - `#343 <https://github.com/ansys/pyworkbench/pull/343>`_
+
+        * - Chore: bump ansys-sphinx-theme from 1.8.0 to 1.8.1
+          - `#344 <https://github.com/ansys/pyworkbench/pull/344>`_
+
+        * - Chore: bump ansys-sphinx-theme from 1.8.1 to 1.8.2
+          - `#347 <https://github.com/ansys/pyworkbench/pull/347>`_
+
+        * - Chore: bump safety from 3.7.0 to 3.8.0
+          - `#348 <https://github.com/ansys/pyworkbench/pull/348>`_
+
+        * - Chore: bump safety from 3.8.0 to 3.8.1
+          - `#349 <https://github.com/ansys/pyworkbench/pull/349>`_
+
+        * - Chore: bump pytest from 9.0.3 to 9.1.0
+          - `#352 <https://github.com/ansys/pyworkbench/pull/352>`_
+
+        * - Chore: bump ansys-sphinx-theme from 1.8.2 to 1.9.0
+          - `#353 <https://github.com/ansys/pyworkbench/pull/353>`_
+
+        * - Chore: bump pytest from 9.1.0 to 9.1.1
+          - `#354 <https://github.com/ansys/pyworkbench/pull/354>`_
+
+        * - Chore: update flit-core requirement from <4,>=3.4 to >=3.4,<5
+          - `#451 <https://github.com/ansys/pyworkbench/pull/451>`_
+
+        * - Chore: bump numpydoc from 1.10.0 to 1.11.0
+          - `#452 <https://github.com/ansys/pyworkbench/pull/452>`_
+
+        * - Maintenance: Remove ansys-platform-instancemanagement dependency
+          - `#480 <https://github.com/ansys/pyworkbench/pull/480>`_
+
+
+  .. tab-item:: Maintenance
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Ci: use pyansys-ci-bot as committer
+          - `#336 <https://github.com/ansys/pyworkbench/pull/336>`_
+
+        * - Chore: bump ansys/actions from 10.3.0 to 10.3.1
+          - `#342 <https://github.com/ansys/pyworkbench/pull/342>`_
+
+        * - Chore: bump ansys/actions from 10.3.1 to 10.3.2
+          - `#345 <https://github.com/ansys/pyworkbench/pull/345>`_
+
+        * - Chore: bump actions/checkout from 6.0.2 to 6.0.3
+          - `#350 <https://github.com/ansys/pyworkbench/pull/350>`_
+
+        * - Chore: bump actions/checkout from 6.0.3 to 7.0.0
+          - `#355 <https://github.com/ansys/pyworkbench/pull/355>`_
+
+        * - Chore: bump ansys/actions/build-wheelhouse from 10.3.2 to 10.3.3
+          - `#358 <https://github.com/ansys/pyworkbench/pull/358>`_
+
+        * - Chore: bump ansys/actions/check-actions-security from 10.3.2 to 10.3.3
+          - `#359 <https://github.com/ansys/pyworkbench/pull/359>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 10.3.2 to 10.3.3
+          - `#360 <https://github.com/ansys/pyworkbench/pull/360>`_
+
+        * - Chore: bump ansys/actions/doc-changelog from 10.3.2 to 10.3.3
+          - `#361 <https://github.com/ansys/pyworkbench/pull/361>`_
+
+        * - Chore: bump ansys/actions/code-style from 10.3.2 to 10.3.3
+          - `#362 <https://github.com/ansys/pyworkbench/pull/362>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 10.3.2 to 10.3.3
+          - `#363 <https://github.com/ansys/pyworkbench/pull/363>`_
+
+        * - Chore: bump ansys/actions/doc-style from 10.3.2 to 10.3.3
+          - `#364 <https://github.com/ansys/pyworkbench/pull/364>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 10.3.2 to 10.3.3
+          - `#365 <https://github.com/ansys/pyworkbench/pull/365>`_
+
+        * - Chore: bump ansys/actions/release-github from 10.3.2 to 10.3.3
+          - `#366 <https://github.com/ansys/pyworkbench/pull/366>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 10.3.2 to 10.3.3
+          - `#367 <https://github.com/ansys/pyworkbench/pull/367>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 10.3.2 to 10.3.3
+          - `#368 <https://github.com/ansys/pyworkbench/pull/368>`_
+
+        * - Chore: bump ansys/actions/doc-build from 10.3.2 to 10.3.3
+          - `#369 <https://github.com/ansys/pyworkbench/pull/369>`_
+
+        * - Chore: bump ansys/actions/build-library from 10.3.2 to 10.3.3
+          - `#370 <https://github.com/ansys/pyworkbench/pull/370>`_
+
+        * - Chore: bump actions/labeler from 6.0.1 to 6.2.0
+          - `#371 <https://github.com/ansys/pyworkbench/pull/371>`_
+
+        * - Chore: bump ansys/actions/release-github from 10.3.3 to 10.3.4
+          - `#372 <https://github.com/ansys/pyworkbench/pull/372>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 10.3.3 to 10.3.4
+          - `#373 <https://github.com/ansys/pyworkbench/pull/373>`_
+
+        * - Chore: bump ansys/actions/doc-style from 10.3.3 to 10.3.4
+          - `#374 <https://github.com/ansys/pyworkbench/pull/374>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 10.3.3 to 10.3.4
+          - `#375 <https://github.com/ansys/pyworkbench/pull/375>`_
+
+        * - Chore: bump ansys/actions/doc-changelog from 10.3.3 to 10.3.4
+          - `#376 <https://github.com/ansys/pyworkbench/pull/376>`_
+
+        * - Chore: bump ansys/actions/check-actions-security from 10.3.3 to 10.3.4
+          - `#377 <https://github.com/ansys/pyworkbench/pull/377>`_
+
+        * - Chore: bump ansys/actions/doc-build from 10.3.3 to 10.3.4
+          - `#378 <https://github.com/ansys/pyworkbench/pull/378>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 10.3.3 to 10.3.4
+          - `#379 <https://github.com/ansys/pyworkbench/pull/379>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 10.3.3 to 10.3.4
+          - `#380 <https://github.com/ansys/pyworkbench/pull/380>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 10.3.3 to 10.3.4
+          - `#381 <https://github.com/ansys/pyworkbench/pull/381>`_
+
+        * - Chore: bump ansys/actions/code-style from 10.3.3 to 10.3.4
+          - `#382 <https://github.com/ansys/pyworkbench/pull/382>`_
+
+        * - Chore: bump ansys/actions/build-library from 10.3.3 to 10.3.4
+          - `#383 <https://github.com/ansys/pyworkbench/pull/383>`_
+
+        * - Chore: bump ansys/actions/build-wheelhouse from 10.3.3 to 10.3.4
+          - `#384 <https://github.com/ansys/pyworkbench/pull/384>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 10.3.4 to 10.3.5
+          - `#385 <https://github.com/ansys/pyworkbench/pull/385>`_
+
+        * - Chore: bump ansys/actions/build-wheelhouse from 10.3.4 to 10.3.5
+          - `#386 <https://github.com/ansys/pyworkbench/pull/386>`_
+
+        * - Chore: bump actions/labeler from 6.2.0 to 7.0.0
+          - `#387 <https://github.com/ansys/pyworkbench/pull/387>`_
+
+        * - Chore: bump ansys/actions/doc-style from 10.3.4 to 10.3.5
+          - `#388 <https://github.com/ansys/pyworkbench/pull/388>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 10.3.4 to 10.3.5
+          - `#389 <https://github.com/ansys/pyworkbench/pull/389>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 10.3.4 to 10.3.5
+          - `#390 <https://github.com/ansys/pyworkbench/pull/390>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 10.3.4 to 10.3.5
+          - `#391 <https://github.com/ansys/pyworkbench/pull/391>`_
+
+        * - Chore: bump ansys/actions/code-style from 10.3.4 to 10.3.5
+          - `#392 <https://github.com/ansys/pyworkbench/pull/392>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 10.3.4 to 10.3.5
+          - `#393 <https://github.com/ansys/pyworkbench/pull/393>`_
+
+        * - Chore: bump ansys/actions/release-github from 10.3.4 to 10.3.5
+          - `#394 <https://github.com/ansys/pyworkbench/pull/394>`_
+
+        * - Chore: bump ansys/actions/check-actions-security from 10.3.4 to 10.3.5
+          - `#395 <https://github.com/ansys/pyworkbench/pull/395>`_
+
+        * - Chore: bump ansys/actions/doc-changelog from 10.3.4 to 10.3.5
+          - `#396 <https://github.com/ansys/pyworkbench/pull/396>`_
+
+        * - Chore: bump actions/checkout from 7.0.0 to 7.0.1
+          - `#397 <https://github.com/ansys/pyworkbench/pull/397>`_
+
+        * - Chore: bump ansys/actions/doc-build from 10.3.4 to 10.3.5
+          - `#398 <https://github.com/ansys/pyworkbench/pull/398>`_
+
+        * - Chore: bump actions/setup-python from 6.2.0 to 7.0.0
+          - `#399 <https://github.com/ansys/pyworkbench/pull/399>`_
+
+        * - Chore: bump ansys/actions/build-library from 10.3.4 to 10.3.5
+          - `#400 <https://github.com/ansys/pyworkbench/pull/400>`_
+
+        * - Chore: bump pypa/gh-action-pypi-publish from 1.14.0 to 1.14.2
+          - `#404 <https://github.com/ansys/pyworkbench/pull/404>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 10.3.5 to 10.3.6
+          - `#406 <https://github.com/ansys/pyworkbench/pull/406>`_
+
+        * - Chore: bump ansys/actions/build-library from 10.3.5 to 10.3.6
+          - `#407 <https://github.com/ansys/pyworkbench/pull/407>`_
+
+        * - Chore: bump ansys/actions/build-wheelhouse from 10.3.5 to 10.3.6
+          - `#408 <https://github.com/ansys/pyworkbench/pull/408>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 10.3.5 to 10.3.6
+          - `#409 <https://github.com/ansys/pyworkbench/pull/409>`_
+
+        * - Chore: bump ansys/actions/doc-build from 10.3.5 to 10.3.6
+          - `#410 <https://github.com/ansys/pyworkbench/pull/410>`_
+
+        * - Chore: bump ansys/actions/doc-changelog from 10.3.5 to 10.3.6
+          - `#411 <https://github.com/ansys/pyworkbench/pull/411>`_
+
+        * - Chore: bump ansys/actions/check-actions-security from 10.3.5 to 10.3.6
+          - `#412 <https://github.com/ansys/pyworkbench/pull/412>`_
+
+        * - Chore: bump ansys/actions/doc-style from 10.3.5 to 10.3.6
+          - `#413 <https://github.com/ansys/pyworkbench/pull/413>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 10.3.5 to 10.3.6
+          - `#414 <https://github.com/ansys/pyworkbench/pull/414>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 10.3.5 to 10.3.6
+          - `#415 <https://github.com/ansys/pyworkbench/pull/415>`_
+
+        * - Chore: bump ansys/actions/code-style from 10.3.5 to 10.3.6
+          - `#417 <https://github.com/ansys/pyworkbench/pull/417>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 10.3.5 to 10.3.6
+          - `#418 <https://github.com/ansys/pyworkbench/pull/418>`_
+
+        * - Chore: bump ansys/actions/release-github from 10.3.5 to 10.3.6
+          - `#419 <https://github.com/ansys/pyworkbench/pull/419>`_
+
+        * - Chore: bump ansys/actions/release-github from 10.3.6 to 11.0.0
+          - `#420 <https://github.com/ansys/pyworkbench/pull/420>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 10.3.6 to 11.0.0
+          - `#421 <https://github.com/ansys/pyworkbench/pull/421>`_
+
+        * - Chore: bump ansys/actions/doc-build from 10.3.6 to 11.0.0
+          - `#422 <https://github.com/ansys/pyworkbench/pull/422>`_
+
+        * - Chore: bump ansys/actions/build-library from 10.3.6 to 11.0.0
+          - `#423 <https://github.com/ansys/pyworkbench/pull/423>`_
+
+        * - Chore: bump ansys/actions/doc-style from 10.3.6 to 11.0.0
+          - `#424 <https://github.com/ansys/pyworkbench/pull/424>`_
+
+        * - Chore: bump ansys/actions/doc-style from 11.0.0 to 11.0.1
+          - `#425 <https://github.com/ansys/pyworkbench/pull/425>`_
+
+        * - Chore: bump ansys/actions/build-library from 11.0.0 to 11.0.1
+          - `#426 <https://github.com/ansys/pyworkbench/pull/426>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 10.3.6 to 11.0.1
+          - `#427 <https://github.com/ansys/pyworkbench/pull/427>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 10.3.6 to 11.0.1
+          - `#428 <https://github.com/ansys/pyworkbench/pull/428>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 10.3.6 to 11.0.1
+          - `#429 <https://github.com/ansys/pyworkbench/pull/429>`_
+
+        * - Chore: bump ansys/actions/release-github from 11.0.0 to 11.0.3
+          - `#431 <https://github.com/ansys/pyworkbench/pull/431>`_
+
+        * - Chore: bump ansys/actions/doc-changelog from 10.3.6 to 11.0.3
+          - `#432 <https://github.com/ansys/pyworkbench/pull/432>`_
+
+        * - Chore: bump ansys/actions/build-wheelhouse from 10.3.6 to 11.0.3
+          - `#433 <https://github.com/ansys/pyworkbench/pull/433>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 10.3.6 to 11.0.3
+          - `#434 <https://github.com/ansys/pyworkbench/pull/434>`_
+
+        * - Chore: bump ansys/actions/doc-build from 11.0.0 to 11.0.3
+          - `#435 <https://github.com/ansys/pyworkbench/pull/435>`_
+
+        * - Chore: bump ansys/actions/code-style from 10.3.6 to 11.0.3
+          - `#437 <https://github.com/ansys/pyworkbench/pull/437>`_
+
+        * - Chore: bump ansys/actions/build-library from 11.0.1 to 11.0.3
+          - `#438 <https://github.com/ansys/pyworkbench/pull/438>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 11.0.1 to 11.0.3
+          - `#439 <https://github.com/ansys/pyworkbench/pull/439>`_
+
+        * - Chore: bump ansys/actions/check-actions-security from 10.3.6 to 11.0.3
+          - `#440 <https://github.com/ansys/pyworkbench/pull/440>`_
+
+        * - Chore: bump ansys/actions/doc-style from 11.0.1 to 11.0.3
+          - `#441 <https://github.com/ansys/pyworkbench/pull/441>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 11.0.1 to 11.0.3
+          - `#442 <https://github.com/ansys/pyworkbench/pull/442>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 11.0.0 to 11.0.3
+          - `#443 <https://github.com/ansys/pyworkbench/pull/443>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 11.0.1 to 11.0.3
+          - `#444 <https://github.com/ansys/pyworkbench/pull/444>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 11.0.3 to 11.0.4
+          - `#445 <https://github.com/ansys/pyworkbench/pull/445>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 11.0.3 to 11.0.4
+          - `#446 <https://github.com/ansys/pyworkbench/pull/446>`_
+
+        * - Chore: bump ansys/actions/release-github from 11.0.3 to 11.0.4
+          - `#447 <https://github.com/ansys/pyworkbench/pull/447>`_
+
+        * - Chore: bump ansys/actions/build-library from 11.0.3 to 11.0.4
+          - `#448 <https://github.com/ansys/pyworkbench/pull/448>`_
+
+        * - Chore: bump ansys/actions/check-vulnerabilities from 11.0.3 to 11.0.8
+          - `#449 <https://github.com/ansys/pyworkbench/pull/449>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-stable from 11.0.4 to 11.0.8
+          - `#455 <https://github.com/ansys/pyworkbench/pull/455>`_
+
+        * - Chore: bump ansys/actions/check-actions-security from 11.0.3 to 11.0.8
+          - `#456 <https://github.com/ansys/pyworkbench/pull/456>`_
+
+        * - Chore: bump ansys/actions/doc-style from 11.0.3 to 11.0.8
+          - `#457 <https://github.com/ansys/pyworkbench/pull/457>`_
+
+        * - Chore: bump ansys/actions/doc-changelog from 11.0.3 to 11.0.8
+          - `#458 <https://github.com/ansys/pyworkbench/pull/458>`_
+
+        * - Chore: bump ansys/actions/build-library from 11.0.4 to 11.0.8
+          - `#459 <https://github.com/ansys/pyworkbench/pull/459>`_
+
+        * - Chore: bump ansys/actions/release-github from 11.0.4 to 11.0.8
+          - `#461 <https://github.com/ansys/pyworkbench/pull/461>`_
+
+        * - Chore: bump ansys/actions/build-wheelhouse from 11.0.3 to 11.0.8
+          - `#462 <https://github.com/ansys/pyworkbench/pull/462>`_
+
+        * - Chore: bump ansys/actions/doc-build from 11.0.3 to 11.0.8
+          - `#463 <https://github.com/ansys/pyworkbench/pull/463>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-changelog from 11.0.3 to 11.0.8
+          - `#464 <https://github.com/ansys/pyworkbench/pull/464>`_
+
+        * - Chore: bump ansys/actions/code-style from 11.0.3 to 11.0.8
+          - `#465 <https://github.com/ansys/pyworkbench/pull/465>`_
+
+        * - Chore: bump ansys/actions/release-pypi-private from 11.0.3 to 11.0.8
+          - `#467 <https://github.com/ansys/pyworkbench/pull/467>`_
+
+        * - Chore: bump ansys/actions/doc-deploy-dev from 11.0.4 to 11.0.8
+          - `#468 <https://github.com/ansys/pyworkbench/pull/468>`_
+
+        * - Chore: bump the actions group with 2 updates
+          - `#470 <https://github.com/ansys/pyworkbench/pull/470>`_
+
+        * - Ci: Freeze hook versions in the \`\`.pre-commit-config.yaml\`\` file
+          - `#489 <https://github.com/ansys/pyworkbench/pull/489>`_
+
+
+  .. tab-item:: Test
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Chore: Update missing or outdated files
+          - `#454 <https://github.com/ansys/pyworkbench/pull/454>`_
+
+        * - Avoid secondary exception during shutdown
+          - `#496 <https://github.com/ansys/pyworkbench/pull/496>`_
+
+
 `0.14.0 <https://github.com/ansys/pyworkbench/releases/tag/v0.14.0>`_ - May 06, 2026
 ====================================================================================
 
