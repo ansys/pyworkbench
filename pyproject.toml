@@ -154,3 +154,8 @@ directory = "changed"
 name = "Changed"
 showcontent = true
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0"
+]
