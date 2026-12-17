@@ -44,6 +44,10 @@ vulnerabilities = [
     "bandit==1.9.4",
     "safety==3.8.1"
 ]
+tests = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0"
+]
 
 [project.urls]
 Documentation = "https://workbench.docs.pyansys.com"
