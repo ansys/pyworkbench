@@ -35,7 +35,7 @@ doc = [
     "ansys-sphinx-theme[autoapi]==1.12.1",
     "numpydoc==1.11.0",
     "Sphinx==9.1.1",
-    "sphinx-autodoc-typehints==3.17.9",
+    "sphinx-autodoc-typehints==3.17.10",
     "sphinx-copybutton==0.5.2",
     "jupyter==1.1.1",
     "sphinx-jinja==2.0.2"
